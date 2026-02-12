@@ -1,0 +1,24 @@
+// middleware request logger
+const requestLogger = (req,res,next) => {
+    const time = new Date().toISOString();
+    console.log (`[${time}] ${req.method} ${req.path}`);
+    next ();
+};
+app.use ("/movie-api",requestLogger);
+
+// middleware movie validator
+const movieValidator = (req,res,next) => {
+    const { title, director , year , genre , rating} = req.body;
+
+    if (!title || !director || !year ||! genre || !rating ) {
+        return res.status(400).json({ error : "all fields are required"});
+}
+}
+if (year < 1895 || year > new Date().getFullYear()){
+        return res.status(400).json({error : "invalid year"});
+}
+if (rating < 1 || rating > 10) {
+    return res.status(400).json({error : "invalid rating"});
+}
+
+next ();
